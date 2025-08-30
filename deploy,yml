@@ -1,0 +1,34 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main  # main分支
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'  # 设置 Node.js 版本
+
+      - name: Install dependencies
+        run: |
+          npm install
+          npm install gulp-cli -g  # 确保安装 gulp-cli
+          npm install @babel/core @babel/preset-env postcss autoprefixer browser-sync cssnano dart-sass gulp gulp-babel gulp-postcss gulp-sass gulp-terser sass
+
+      - name: Run Gulp tasks
+        run: gulp  # 执行构建任务，生成 dist 文件夹
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          gh-token: ${{ secrets.GITHUB_TOKEN }}
+          folder: dist  # 将 dist 文件夹部署到 GitHub Pages
