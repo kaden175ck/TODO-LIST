@@ -1,0 +1,1 @@
+export default class ToDoItem{constructor(){this._id=null,this._item=null}getId(){return this._id}setId(t){this._id=t}getItem(){return this._item}setItem(t){this._item=t}}//# sourceMappingURL=todoitem.js.map

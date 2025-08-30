@@ -42,3 +42,5 @@ Thumbs.db
 # design/ 已包含
 #ignore node module folder
 node_modules/
+
+!dist/

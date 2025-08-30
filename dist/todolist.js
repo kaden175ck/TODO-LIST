@@ -1,0 +1,1 @@
+export default class ToDoList{constructor(){this._list=[]}getList(){return this._list}clearList(){this._list=[]}addItemToList(t){this._list.push(t)}removeItemFromList(t){for(var s=this._list,i=0;i<s.length;i++)if(s[i]._id==t){s.splice(i,1);break}}}//# sourceMappingURL=todolist.js.map
